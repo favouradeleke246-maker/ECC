@@ -10,12 +10,18 @@ rejections, use the [runtime dependency procedure](../.codex-plugin/README.md#ru
 
 ## Model Recommendations
 
-| Task Type | Recommended Model |
-|-----------|------------------|
-| Routine coding, tests, formatting | GPT-6 Luna medium |
-| Complex features, architecture | GPT-6 Sol high |
-| Debugging, refactoring | GPT-6 Sol high |
-| Security review | GPT-6 Sol high |
+Use the model and reasoning controls supported by the active Codex installation.
+Do not pin model IDs in ECC agent role files: available model IDs change over
+time and may differ by account, deployment, or Codex release. Let specialist
+roles inherit the active Codex defaults unless a project deliberately chooses
+a verified model supported by its installed Codex version.
+
+| Task Type | Recommended approach |
+|-----------|----------------------|
+| Routine coding, tests, formatting | Use the active default model and standard reasoning |
+| Complex features, architecture | Select a higher reasoning level when available |
+| Debugging, refactoring | Increase reasoning for multi-step or cross-module failures |
+| Security review | Use a high-reasoning setting and verify findings against code and tests |
 
 ## Skills Discovery
 
@@ -76,7 +82,7 @@ When approval is ambiguous, produce a local plan or draft artifact instead of ta
 
 Codex now supports multi-agent workflows behind the experimental `features.multi_agent` flag.
 
-- Enable it in `.codex/config.toml` with `[features] multi_agent = true`
+- Enable it in `.codex/config.toml` with `[features]` `multi_agent = true`
 - Define project-local roles under `[agents.<name>]`
 - Point each role at a TOML layer under `.codex/agents/`
 - Use `/agent` inside Codex CLI to inspect and steer child agents
@@ -95,7 +101,7 @@ Sample role configs in this repo:
 | Skills | Skills loaded via plugin | Native plugin skills and repo `.agents/skills/` |
 | Commands | `/slash` commands | Instruction-based |
 | Agents | Subagent Task tool | Multi-agent via `/agent` and `[agents.<name>]` roles |
-| Security | Hook profiles + sandbox | Trusted hook subset + instruction + sandbox |
+| Security | Hook profiles + sandbox | Instructions + sandbox + optional hooks |
 | MCP | Full support | Supported via `config.toml` and `codex mcp add` |
 
 ## Security with Narrower Hooks
