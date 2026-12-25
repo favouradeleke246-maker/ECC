@@ -54,7 +54,6 @@ Choose only what applies to the task; do not load the entire repository into con
 - Backend conventions: `skills/backend-patterns/SKILL.md`
 - Frontend conventions: `skills/frontend-patterns/SKILL.md`
 - Planning and orchestration: inspect the available planning-related skills under `skills/` and select the closest match.
-- Planning: inspect the available planning-related skills under `skills/` and select the closest match.
 
 The assistant should confirm each path exists before relying on it. Skill names and repository contents can change between releases.
 
