@@ -459,6 +459,8 @@ GitHub Copilot support is already included in this repository. `.github/copilot-
 
 For a harness without a native ECC target, use the [manual adaptation guide](docs/MANUAL-ADAPTATION-GUIDE.md). It explains how to carry a small set of ECC skills and workflow instructions into chat-style tools without pretending hooks or native skill discovery are available.
 
+For users working from the **ChatGPT Android app without a local computer or terminal**, see the [ChatGPT Android workflow](docs/CHATGPT-ANDROID-WORKFLOW.md). It explains the GitHub-connected, branch-and-PR workflow and clearly documents which ECC runtime features ChatGPT cannot execute natively.
+
 Cursor installs agent definitions under `.cursor/agents/ecc-*.md`. Cursor-native loading behavior can vary by Cursor build. ECC does not install root `AGENTS.md` into `.cursor/`. The adapter keeps Cursor's context scoped to its native rules and agent surfaces.
 
 Deep per-harness notes (feature parity, hook adapters, limitations) live in [Platform Support](#platform-support) below.
